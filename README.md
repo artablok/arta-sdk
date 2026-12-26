@@ -5,26 +5,39 @@ Software development kit for building applications on the Arta Blockchain.
 ## Status
 
 Early-stage SDK. Currently provides a minimal client wrapper (`ArtaClient`) for reading chain
-state over JSON-RPC. Transaction signing/broadcasting and contract helpers are planned — see
-Roadmap: maintained internally (AIPs under archival review).
+state over JSON-RPC. Transaction signing/broadcasting and contract helpers are planned.
+The roadmap is maintained internally. No public RPC endpoint is supplied or assumed.
 
 ## Installation
 
+The package is not published to npm. To use the source locally:
+
 ```bash
-npm install <local path or your fork>  # not published to npm
+git clone https://github.com/artablok/arta-sdk.git
+cd arta-sdk
+npm install
 ```
 
 ## Usage
 
-```js
-const { ArtaClient } = require("arta-sdk");
+From the repository root, set `ARTA_RPC_URL` to an HTTP(S) JSON-RPC endpoint
+you control or have independently verified. Do not send sensitive information
+to an untrusted endpoint. The examples require an actual compatible RPC
+service; they do not discover or assume one.
 
-const client = new ArtaClient(); // uses default public RPC
-const block = await client.getBlockNumber();
-console.log(block);
+```bash
+node examples/basic-usage.js
 ```
 
-See [`examples/basic-usage.js`](./examples/basic-usage.js) for a runnable example.
+The example reads the mandatory environment variable and fails before connecting
+if it is not valid. See [`examples/basic-usage.js`](./examples/basic-usage.js).
+The SDK currently uses the Web3.js 4.x client for Ethereum-compatible JSON-RPC reads.
+
+Run offline configuration tests (stub provider, no network):
+
+```bash
+node --test tests/rpc-config.test.js
+```
 
 ## API
 
@@ -37,7 +50,7 @@ See [`examples/basic-usage.js`](./examples/basic-usage.js) for a runnable exampl
 ## Related
 
 - [arta-core](https://github.com/artablok/arta-core) — ecosystem overview
-- [arta-node](https://github.com/artablok/arta-node) — node implementation
+- [arta-node](https://github.com/artablok/arta-node) — node architecture
 
 ## License
 
