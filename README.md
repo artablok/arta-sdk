@@ -6,7 +6,7 @@ Software development kit for building applications on the Arta Blockchain.
 
 Early-stage SDK. Currently provides a minimal client wrapper (`ArtaClient`) for reading chain
 state over JSON-RPC. Transaction signing/broadcasting and contract helpers are planned — see
-[Roadmap](https://github.com/artablok/arta-improvement-proposals/blob/main/AIPS/ROADMAP.md).
+[Roadmap](the company roadmap (internal)/blob/main/AIPS/ROADMAP.md).
 
 ## Installation
 
