@@ -7,7 +7,9 @@
 
 const Web3 = require("web3");
 
-const DEFAULT_RPC = "https://rpc.arta-blockchain.org";
+// No default endpoint: pass an explicit, verified RPC URL.
+// The SDK fails closed when none is provided.
+const DEFAULT_RPC = null;
 
 class ArtaClient {
   /**

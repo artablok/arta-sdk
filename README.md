@@ -6,12 +6,12 @@ Software development kit for building applications on the Arta Blockchain.
 
 Early-stage SDK. Currently provides a minimal client wrapper (`ArtaClient`) for reading chain
 state over JSON-RPC. Transaction signing/broadcasting and contract helpers are planned — see
-[Roadmap](the company roadmap (internal)/blob/main/AIPS/ROADMAP.md).
+Roadmap: maintained internally (AIPs under archival review).
 
 ## Installation
 
 ```bash
-npm install arta-sdk
+npm install <local path or your fork>  # not published to npm
 ```
 
 ## Usage
