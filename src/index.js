@@ -5,21 +5,33 @@
  * This is an early-stage SDK — see README for current scope and roadmap.
  */
 
-const Web3 = require("web3");
+const { Web3 } = require("web3");
 
-const DEFAULT_RPC = "https://rpc.arta-blockchain.org";
-
+// Endpoints must be provided explicitly by the caller. No network discovery.
 class ArtaClient {
   /**
-   * @param {string} [rpcUrl] - RPC endpoint. Defaults to the public Arta RPC.
+   * @param {string} rpcUrl - Explicit, trusted HTTP(S) JSON-RPC endpoint.
    */
-  constructor(rpcUrl = DEFAULT_RPC) {
-    this.web3 = new Web3(rpcUrl);
+  constructor(rpcUrl) {
+    if (typeof rpcUrl !== "string" || !rpcUrl.trim()) {
+      throw new TypeError("An explicit HTTP(S) RPC URL is required");
+    }
+    let endpoint;
+    try {
+      endpoint = new URL(rpcUrl);
+    } catch {
+      throw new TypeError("An explicit HTTP(S) RPC URL is required");
+    }
+    if (!["http:", "https:"].includes(endpoint.protocol) ||
+        !endpoint.hostname || endpoint.username || endpoint.password) {
+      throw new TypeError("Use a trusted HTTP(S) RPC URL without embedded credentials");
+    }
+    this.web3 = new Web3(endpoint.href);
   }
 
   /**
    * Get the current block number.
-   * @returns {Promise<number>}
+   * @returns {Promise<bigint>}
    */
   async getBlockNumber() {
     return this.web3.eth.getBlockNumber();
@@ -28,7 +40,7 @@ class ArtaClient {
   /**
    * Get the balance of an address, in wei.
    * @param {string} address
-   * @returns {Promise<string>}
+   * @returns {Promise<bigint>}
    */
   async getBalance(address) {
     return this.web3.eth.getBalance(address);
